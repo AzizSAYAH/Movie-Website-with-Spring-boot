@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="template :: headerfiles"></head>
+<body>
+
+<!-- Insert the header fragment -->
+<div th:replace="template :: header"></div>
+
+<div class="container mt-4">
+    <h1 th:text="'Détails du film : ' + ${film.titre}"></h1>
+
+    <!-- Affichage du message d'erreur si présent -->
+    <div th:if="${errorMessage}" class="alert alert-danger">
+        <span th:text="${errorMessage}"></span>
+    </div>
+
+    <div class="card">
+        <div class="row g-0">
+            <!-- Image du film -->
+            <div class="col-md-4">
+                <img th:src="@{/uploads/{photo}(photo=${film.photo != null ? film.photo : 'no-image.jpg'})}"
+                     class="img-fluid rounded-start" alt="Image du film">
+            </div>
+
+            <div class="col-md-8">
+                <div class="card-body">
+                    <h3 class="card-title" th:text="${film.titre}"></h3>
+                    <p class="card-text"><strong>Année de parution :</strong> <span th:text="${film.anneeparution}"></span></p>
+                    <p class="card-text"><strong>Description :</strong> <span th:text="${film.description}"></span></p>
+                    <p class="card-text"><strong>Catégorie :</strong> <span th:text="${film.categorie != null ? film.categorie.nom : 'Sans catégorie'}"></span></p>
+
+                    <h5>Acteurs :</h5>
+                    <ul>
+                        <li th:each="a : ${film.acteurs}" th:text="${a.nom + ' ' + a.prenom}"></li>
+                    </ul>
+
+                    <!-- Bouton Retour -->
+                    <a href="/film/all" class="btn btn-outline-secondary">Retour à la liste</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="template :: headerfiles"></head>
+<body>
+
+<!-- Insérer le fragment header -->
+<div th:replace="template :: header"></div>
+
+<div class="container mt-4">
+  <h1>Liste des catégories</h1>
+  <table class="table table-hover">
+    <thead>
+    <tr style="background-color: #cccccc;">
+      <th>#</th>
+      <th>NOM</th>
+      <th>DESCRIPTION</th>
+      <th>ACTIONS</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="c : ${categories}">
+      <td th:text="${c.id}"></td>
+      <td th:text="${c.nom}"></td>
+      <td>
+        <!-- Modifier Button -->
+        <a th:href="@{/categorie/edit/{id}(id=${c.id})}" class="btn btn-outline-warning">Modifier</a>
+
+        <!-- Supprimer Button -->
+        <form th:action="@{/categorie/delete/{id}(id=${c.id})}" method="post" style="display:inline;">
+          <input type="hidden" name="_method" value="DELETE"/>
+          <input type="submit" value="Supprimer" class="btn btn-outline-danger"
+                 onclick="return confirm('Voulez-vous vraiment supprimer cette catégorie?')">
+        </form>
+
+      </td>
+    </tr>
+    <tr th:if="${categories.isEmpty()}">
+      <td colspan="4" class="text-center">Aucune catégorie disponible</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <!-- Ajouter une nouvelle catégorie -->
+  <div class="text-right">
+    <a href="/categorie/new" class="btn btn-outline-success">Ajouter une catégorie</a>
+  </div>
+</div>
+
+</body>
+</html>

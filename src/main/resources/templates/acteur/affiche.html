@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="template :: headerfiles"></head>
+<body>
+
+<div th:replace="template :: header"></div>
+
+<div class="container mt-4">
+  <h1>Liste des Acteurs</h1>
+  <a th:href="@{/acteur/new}" class="btn btn-outline-primary mb-3">Ajouter un Acteur</a>
+
+  <table class="table table-hover">
+    <thead>
+    <tr style="background-color: #cccccc;">
+      <th>ID</th>
+      <th>Nom</th>
+      <th>Prénom</th>
+      <th>Films</th>
+      <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <!-- Affichage des acteurs -->
+    <tr th:each="acteur : ${acteurs}">
+      <td th:text="${acteur.id}"></td>
+      <td th:text="${acteur.nom}"></td>
+      <td th:text="${acteur.prenom}"></td>
+      <td>
+        <!-- Affichage des films de l'acteur -->
+        <span th:each="film, iter : ${acteur.films}">
+          <span th:text="${film.titre}"></span>
+          <span th:if="${!iter.last}">, </span>
+        </span>
+      </td>
+      <td>
+        <a th:href="@{/acteur/edit/{id}(id=${acteur.id})}" class="btn btn-outline-warning btn-sm">Modifier</a>
+        <a th:href="@{/acteur/delete/{id}(id=${acteur.id})}" class="btn btn-outline-danger btn-sm"
+           onclick="return confirm('Supprimer cet acteur ?')">Supprimer</a>
+      </td>
+    </tr>
+    <tr th:if="${acteurs.isEmpty()}">
+      <td colspan="5" class="text-center">Aucun acteur disponible</td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+
+</body>
+</html>
